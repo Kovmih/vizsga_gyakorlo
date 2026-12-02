@@ -146,4 +146,4 @@ app.get("/api/tipusok", (req, res) => {
 
         res.status(200).json(result);
     });
-})
+});
