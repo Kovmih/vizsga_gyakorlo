@@ -6,6 +6,11 @@ const e = require('express');
 const app = express();
 app.use (express.json());
 
+const PORT = 3000;
+app.listen(PORT, () => {
+    console.log(`A szerver fut a ${PORT} porton`);
+});
+
 
 const connection = mysql.createConnection({
     host: "localhost",
@@ -72,7 +77,6 @@ app.delete("/api/torles", (req, res) => {
     );
 });
 
-// 6. feladat
 app.post("/api/ujbolygo", (req, res) => {
 
     const sql = `
@@ -114,7 +118,7 @@ app.post("/api/ujbolygo", (req, res) => {
                 message: "Sikeres beszúrás!",
                 result: result
             });
-            
+
             if (!req.body.neve || req.body.neve.trim() === "") {
                 return res.status(400).json({
                     error: "A név megadása kötelező!"
@@ -123,3 +127,23 @@ app.post("/api/ujbolygo", (req, res) => {
         }
     );
 });
+
+
+app.get("/api/tipusok", (req, res) => {
+
+    const sql = `
+        SELECT tipus_nev
+        FROM tipusok
+    `;
+
+    connection.query(sql, (err, result) => {
+
+        if (err) {
+            return res.status(500).json({
+                error: "Adatbázis hiba történt."
+            });
+        }
+
+        res.status(200).json(result);
+    });
+})
