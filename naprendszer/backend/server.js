@@ -1,10 +1,10 @@
 const express = require('express');
 const mysql = require('mysql2');
 const cors = require('cors');
-const e = require('express');
 
 const app = express();
 app.use (express.json());
+app.use(cors());
 
 const PORT = 3000;
 app.listen(PORT, () => {
@@ -39,8 +39,10 @@ app.get("/api/bolygok", (req, res) => {
     connection.query(sql, (err, result) => {
 
         if (err) {
+            console.log(err);
+        
             return res.status(500).json({
-                error: "Adatbázis hiba történt."
+                error: err.message
             });
         }
 
@@ -139,8 +141,10 @@ app.get("/api/tipusok", (req, res) => {
     connection.query(sql, (err, result) => {
 
         if (err) {
+            console.log(err);
+
             return res.status(500).json({
-                error: "Adatbázis hiba történt."
+                error: err.message
             });
         }
 
