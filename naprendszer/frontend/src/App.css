@@ -1,24 +1,22 @@
 body {
   margin: 0;
-  padding: 0;
   background-color: #c7d8ee;
 }
 
 .nav-link.active {
-  color: rgb(100, 100, 160) !important;
+  color: rgb(100, 100, 160);
   font-weight: bold;
 }
 
 .start {
+  min-height: 100vh;
   background-image: url("/solar-system.jpg");
-  background-repeat: no-repeat;
   background-size: cover;
   background-position: center;
-  min-height: 100vh;
 
   display: flex;
-  align-items: center;
   justify-content: center;
+  align-items: center;
 }
 
 .start-content {
@@ -27,15 +25,10 @@ body {
 
 .start-content h1 {
   color: white;
-  margin-bottom: 40px;
+  margin-bottom: 30px;
 }
 
 .bolygo-cim {
   color: rgb(100, 100, 160);
   font-weight: bold;
-}
-
-.card img {
-  height: 250px;
-  object-fit: cover;
 }
