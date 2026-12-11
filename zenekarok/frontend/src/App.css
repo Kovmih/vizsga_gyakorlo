@@ -1,0 +1,14 @@
+body{
+  background-color:#b3b3b3;
+}
+
+.container-box{
+  width:800px;
+  margin:auto;
+  background-color:#8f8f8f;
+  padding:20px;
+}
+
+.menu-active{
+  color:rgb(236,236,236)!important;
+}
