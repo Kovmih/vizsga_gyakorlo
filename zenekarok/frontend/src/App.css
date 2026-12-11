@@ -1,14 +1,92 @@
-body{
-  background-color:#b3b3b3;
+body {
+  background-color: #bdbdbd;
+  margin: 0;
+  padding: 0;
+}
+h2 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 30px;
 }
 
-.container-box{
-  width:800px;
-  margin:auto;
-  background-color:#8f8f8f;
-  padding:20px;
+.container-box {
+  width: 90%;
+  max-width: 1000px;
+  margin: 20px auto;
+  background-color: #e8e8e8;
+  padding: 20px;
 }
 
-.menu-active{
-  color:rgb(236,236,236)!important;
+.navbar {
+  background-color: #6c757d !important;
+}
+
+.nav-link {
+  color: white !important;
+  padding-left: 20px !important;
+  padding-right: 20px !important;
+}
+
+.nav-link.active {
+  color: white !important;
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+.container-box img {
+  border: 1px solid #555;
+}
+
+.zenekar-kartya {
+  background-color: white;
+  border: 1px solid black;
+  height: 100%;
+}
+
+.zenekar-fejlec {
+  background-color: #6c757d;
+  color: white;
+  padding: 12px;
+  display: flex;
+  justify-content: space-between;
+  font-weight: bold;
+}
+
+.zenekar-torzs {
+  padding: 10px;
+}
+
+.zenekar-kep {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.btn-secondary {
+  background-color: #6c757d;
+  border-color: #6c757d;
+}
+
+.btn-secondary:hover {
+  background-color: #5c636a;
+}
+
+form {
+  max-width: 600px;
+  margin: auto;
+}
+
+label {
+  font-weight: bold;
+}
+
+@media (max-width: 768px) {
+  .container-box {
+      width: 98%;
+      padding: 10px;
+  }
+
+  .zenekar-kep {
+      height: 150px;
+  }
 }

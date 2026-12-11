@@ -6,10 +6,16 @@ function Kezdolap() {
       <h1 className="mb-4">A rock zene nagy csapatai</h1>
 
       <img
-        src="/rocknroll.png"
-        alt=""
-        className="img-fluid mb-5"
-      />
+  src="/rocknroll.png"
+  alt=""
+  className="img-fluid mb-5"
+  style={{
+    maxWidth: "600px",
+    width: "100%",
+    display: "block",
+    margin: "0 auto"
+  }}
+/>
 
       <div className="row">
         <div className="col">

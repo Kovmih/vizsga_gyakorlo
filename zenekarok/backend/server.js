@@ -7,7 +7,6 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-
 const connection = mysql.createConnection({
     host: "localhost",
     port: 3307,
@@ -29,19 +28,10 @@ connection.connect((err) => {
 app.get("/zenekar", (req, res) => {
 
     const sql = `
-       SELECT
-            z.id,
-            z.nev,
-            s.stilus_neve,
-            z.orszag,
-            z.varos,
-            z.aktiv_evek,
-            z.tagok,
-            z.legsikeresebb_album,
-            z.kep_url
-            FROM zenekarok z
-            INNER JOIN stilusok s
-            ON z.stilus_id = s.id
+        SELECT z.id,z.nev,s.stilus_neve,z.orszag,z.varos,z.aktiv_evek,z.tagok,z.legsikeresebb_album,z.kep_url
+        FROM zenekarok z
+        INNER JOIN stilusok s
+        ON z.stilus_id = s.id
     `;
 
     connection.query(sql, (err, result) => {
@@ -122,10 +112,8 @@ app.post("/ujzenekar", (req, res) => {
 app.get("/stilus", (req, res) => {
 
     const sql = `
-        SELECT
-            id,
-            stilus_neve
-        FROM stilusok
+            SELECT id,stilus_neve
+            FROM stilusok
     `;
 
     connection.query(sql, (err, result) => {
